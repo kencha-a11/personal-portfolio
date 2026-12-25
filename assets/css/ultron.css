@@ -1,0 +1,889 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Share+Tech+Mono&display=swap");
+
+:root {
+  --background-color: #08090b;
+  --default-color: #c5c7cc;
+  --heading-color: #f4f4f6;
+  --accent-color: #e51b2b;
+  --surface-color: #111317;
+  --contrast-color: #ffffff;
+  --nav-color: #9a9da5;
+  --nav-hover-color: #ffffff;
+  --ultron-black: #08090b;
+  --ultron-panel: #111317;
+  --ultron-red: #e51b2b;
+  --ultron-muted: #777b84;
+  --ultron-border: rgba(255,255,255,.09);
+  --default-font: "Space Grotesk", sans-serif;
+  --heading-font: "Space Grotesk", sans-serif;
+  --nav-font: "Share Tech Mono", monospace;
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--ultron-black);
+  color: var(--default-color);
+  font-family: var(--default-font);
+  overflow-x: hidden;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  opacity: .035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E");
+}
+a { color: var(--ultron-red); }
+a:hover { color: #ff5360; }
+section, .section {
+  background: var(--ultron-black);
+  color: var(--default-color);
+  padding: 110px 0;
+  overflow: hidden;
+}
+.section-title { padding-bottom: 45px; }
+.section-title h2 {
+  color: #f5f5f7;
+  font-size: clamp(2.4rem, 5vw, 4.6rem);
+  line-height: 1.03;
+  letter-spacing: -.055em;
+  font-weight: 700;
+  margin-bottom: 22px;
+  padding-bottom: 0;
+}
+.section-title h2::after { display: none; }
+.section-title p:not(.section-code) {
+  color: #92959d;
+  max-width: 680px;
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.section-code, .system-kicker, .hero-eyebrow, .role-label,
+.hero-meta, .visual-label, .hero-bottom-marker, .console-label,
+.form-system-label, .footer-bottom, .ultron-contact-form label {
+  font-family: "Share Tech Mono", monospace;
+  font-size: .72rem;
+  letter-spacing: .12em;
+  color: #888c95;
+}
+.section-code { color: var(--ultron-red); margin-bottom: 18px; }
+
+/* Top navigation */
+.ultron-header {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 82px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(22px, 5vw, 76px);
+  background: rgba(8,9,11,.88);
+  border-bottom: 1px solid var(--ultron-border);
+  backdrop-filter: blur(18px);
+}
+.ultron-brand { display: flex; align-items: center; gap: 13px; color: #f4f4f6; }
+.ultron-brand:hover { color: #fff; }
+.brand-mark {
+  width: 38px; height: 38px; display: grid; place-items: center;
+  border: 1px solid var(--ultron-red); color: white; font-weight: 700;
+  font-size: 1rem; letter-spacing: -.1em;
+}
+.brand-mark span { color: var(--ultron-red); }
+.brand-name { font-weight: 700; font-size: .8rem; letter-spacing: .1em; }
+.brand-name small { display: block; color: #747781; font: .6rem "Share Tech Mono", monospace; margin-top: 5px; }
+.ultron-nav { display: flex; align-items: center; gap: clamp(15px, 2.4vw, 34px); }
+.ultron-nav a {
+  font: .72rem "Share Tech Mono", monospace;
+  color: #92959d; letter-spacing: .04em; transition: color .2s;
+}
+.ultron-nav a:hover, .ultron-nav a.active { color: #fff; }
+.ultron-nav a.active::before { content: "// "; color: var(--ultron-red); }
+.ultron-nav .nav-contact { color: #f5f5f7; border: 1px solid var(--ultron-red); padding: 12px 15px; }
+.ultron-nav .nav-contact:hover { background: var(--ultron-red); }
+.ultron-menu-toggle { display: none; }
+
+/* Hero */
+.ultron-hero {
+  min-height: 100vh;
+  padding: 125px 0 95px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(ellipse at 75% 45%, rgba(117,10,20,.15), transparent 40%),
+    linear-gradient(115deg, #08090b 55%, #0d0e11);
+}
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size: 54px 54px;
+  mask-image: linear-gradient(to right, black, transparent 85%);
+}
+.hero-scanline {
+  position: absolute; top: 20%; left: 0; width: 100%; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(229,27,43,.25), transparent);
+}
+.ultron-hero-inner {
+  position: relative; z-index: 2;
+  display: grid; grid-template-columns: 1.1fr .9fr;
+  align-items: center; gap: 30px;
+}
+.ultron-hero-copy { max-width: 690px; }
+.system-kicker { display: flex; align-items: center; gap: 10px; margin-bottom: 45px; color: #9699a1; }
+.status-dot { width: 7px; height: 7px; background: var(--ultron-red); border-radius: 50%; display: inline-block; box-shadow: 0 0 12px rgba(229,27,43,.75); }
+.hero-eyebrow { color: var(--ultron-red); margin-bottom: 18px; }
+.ultron-hero h1 {
+  font-size: clamp(3rem, 6.4vw, 6.5rem); line-height: .96;
+  letter-spacing: -.075em; font-weight: 700; color: #f4f4f6; margin: 0;
+}
+.ultron-hero h1 span:not(.hero-period) { color: #9b9da4; }
+.hero-period { color: var(--ultron-red); }
+.hero-intro { margin: 30px 0 22px; max-width: 510px; line-height: 1.8; color: #a1a4ac; font-size: 1.02rem; }
+.hero-intro strong { color: #f3f3f5; }
+.hero-role { display: flex; gap: 15px; align-items: center; margin-bottom: 30px; min-height: 20px; }
+.ultron-typed { color: #f2f2f4; font: .9rem "Share Tech Mono", monospace; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.ultron-btn {
+  display: inline-flex; align-items: center; gap: 16px;
+  padding: 16px 20px; font: .75rem "Share Tech Mono", monospace;
+  letter-spacing: .06em; border: 1px solid transparent; transition: .25s;
+}
+.ultron-btn-primary { color: #fff; background: var(--ultron-red); border-color: var(--ultron-red); }
+.ultron-btn-primary:hover { color: white; background: #b91220; border-color: #b91220; transform: translateY(-2px); }
+.ultron-btn-outline { color: #d7d8dc; border-color: rgba(255,255,255,.18); background: transparent; }
+.ultron-btn-outline:hover { color: #fff; border-color: var(--ultron-red); transform: translateY(-2px); }
+.hero-meta { display: flex; gap: 25px; flex-wrap: wrap; margin-top: 50px; font-size: .62rem; }
+.ultron-hero-visual { max-width: 480px; width: 100%; margin: 0 auto; position: relative; }
+.visual-frame {
+  position: relative; border: 1px solid rgba(229,27,43,.32);
+  background: #101115; aspect-ratio: 4 / 5; overflow: hidden;
+  box-shadow: 0 0 80px rgba(130,10,20,.08);
+}
+.ultron-artwork {
+  width: 100%; height: 100%; object-fit: cover; object-position: center;
+  display: block; filter: contrast(1.04) saturate(.8);
+}
+.visual-frame::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 60%, rgba(8,9,11,.4));
+  pointer-events: none;
+}
+.visual-corner { position: absolute; width: 22px; height: 22px; z-index: 3; border-color: var(--ultron-red); }
+.corner-tl { top: 12px; left: 12px; border-top: 1px solid; border-left: 1px solid; }
+.corner-tr { top: 12px; right: 12px; border-top: 1px solid; border-right: 1px solid; }
+.corner-bl { bottom: 12px; left: 12px; border-bottom: 1px solid; border-left: 1px solid; }
+.corner-br { bottom: 12px; right: 12px; border-bottom: 1px solid; border-right: 1px solid; }
+.visual-label { display: flex; justify-content: space-between; padding: 13px 0; font-size: .62rem; }
+.visual-label-top { color: var(--ultron-red); }
+.visual-line { flex: 1; margin: 0 12px; height: 1px; background: var(--ultron-border); align-self: center; }
+.visual-id { position: absolute; z-index: 4; bottom: 22px; right: 22px; font: .7rem "Share Tech Mono", monospace; color: #fff; }
+.visual-crosshair { position: absolute; z-index: 4; top: 50%; left: 50%; transform: translate(-50%,-50%); color: rgba(229,27,43,.6); font: 2rem "Share Tech Mono", monospace; }
+.hero-bottom-marker { position: absolute; bottom: 25px; left: clamp(22px, 5vw, 76px); right: clamp(22px, 5vw, 76px); display: flex; gap: 15px; align-items: center; font-size: .62rem; }
+.marker-line { width: 60px; height: 1px; background: var(--ultron-red); }
+
+/* Shared dark theme components */
+.light-background, .bg-light { background: #0b0c0f !important; }
+.text-dark, .text-muted { color: #a0a3ab !important; }
+h2, h3, h4, h5, .fw-bold, .fw-semibold { color: #f1f1f4; }
+.about .content h2 { color: #f4f4f6; font-size: 1.8rem; }
+.about img { border: 1px solid var(--ultron-border); filter: grayscale(15%); }
+.about ul li { color: #a5a7ae; }
+.about ul strong { color: #e5e6e9; }
+.about ul i { color: var(--ultron-red); }
+.stats .stats-item, .tech-item, .service-card, .project-item, .contact .info-wrap {
+  background: #111317 !important; border: 1px solid var(--ultron-border);
+  box-shadow: none !important; border-radius: 2px !important;
+}
+.stats .stats-item .purecounter { color: #f5f5f7; }
+.stats .stats-item i { color: var(--ultron-red); }
+.stats .stats-item p { color: #999ca4; }
+.skills .progress { height: auto; background: transparent; margin-bottom: 28px; }
+.skills .progress .skill, .skills .progress span { color: #e3e4e8 !important; }
+.skills .progress-bar-wrap { background: #25272c; height: 5px; }
+.skills .progress-bar { background: var(--ultron-red); height: 5px; }
+.tech-item { padding: 28px !important; transition: transform .25s, border-color .25s !important; }
+.tech-item:hover { transform: translateY(-5px); border-color: rgba(229,27,43,.5); }
+.tech-item h5 { color: #f2f2f4; }
+.resume .resume-title { color: #f2f2f4; }
+.resume .resume-item { border-color: rgba(229,27,43,.6); }
+.resume .resume-item::before { background: #08090b; border-color: var(--ultron-red); }
+.resume .resume-item h4 { color: #e7e7eb; }
+.resume .resume-item h5 { background: #191a1f; color: #bfc1c8; }
+.portfolio .portfolio-filters li { color: #9b9ea6; font-family: "Share Tech Mono", monospace; }
+.portfolio .portfolio-filters li:hover, .portfolio .portfolio-filters li.filter-active { color: var(--ultron-red); }
+.portfolio .portfolio-content { background: #111317; border: 1px solid var(--ultron-border); }
+.portfolio .portfolio-content img { filter: saturate(.85); }
+.portfolio .portfolio-content .portfolio-info { background: rgba(8,9,11,.88); }
+.portfolio .portfolio-content .portfolio-info h4 { background: var(--ultron-red); }
+.services .service-item .icon { background: rgba(229,27,43,.12); border-color: rgba(229,27,43,.4); }
+.services .service-item .icon i { color: var(--ultron-red); }
+.services .service-item:hover .icon { background: var(--ultron-red); }
+.services .service-item:hover .icon i { color: white; }
+.services .service-item .title a { color: #f2f2f4; }
+.service-card { border: 1px solid var(--ultron-border) !important; }
+.service-card:hover { border-color: rgba(229,27,43,.5) !important; }
+.btn-primary { background: var(--ultron-red); border-color: var(--ultron-red); }
+.btn-primary:hover { background: #b91220; border-color: #b91220; }
+
+/* Contact console */
+.ultron-contact .section-title h2 span { color: #888b94; }
+.contact-console { background: #111317; border: 1px solid var(--ultron-border); padding: 32px; height: 100%; }
+.console-label { color: #a4a6ad; display: flex; align-items: center; gap: 10px; margin-bottom: 35px; }
+.contact-console h3 { font-size: 1.8rem; margin-bottom: 15px; }
+.contact-console p { color: #9699a1; line-height: 1.7; margin-bottom: 30px; }
+.contact-email { display: block; color: #f1f1f4; margin-bottom: 30px; overflow-wrap: anywhere; }
+.contact-social { display: flex; justify-content: space-between; border-top: 1px solid var(--ultron-border); padding: 16px 0; color: #a3a6ae; font: .72rem "Share Tech Mono", monospace; }
+.contact-social:hover { color: var(--ultron-red); }
+.ultron-contact-form { background: #111317; border: 1px solid var(--ultron-border); padding: 32px; }
+.form-system-label { margin-bottom: 30px; color: var(--ultron-red); }
+.ultron-contact-form label { display: block; margin-bottom: 9px; }
+.ultron-contact-form .form-control {
+  background: #090a0c; color: #f3f3f5; border: 1px solid #292b31;
+  border-radius: 0; padding: 13px 15px; font-family: var(--default-font);
+}
+.ultron-contact-form .form-control:focus { border-color: var(--ultron-red); box-shadow: 0 0 0 2px rgba(229,27,43,.1); }
+.ultron-contact-form .form-control::placeholder { color: #666a73; }
+.form-note { color: #777b84; font: .68rem "Share Tech Mono", monospace; margin-top: 15px; }
+
+/* Footer */
+.ultron-footer { background: #060709; border-top: 1px solid var(--ultron-border); padding: 45px 0 25px; }
+.footer-brand { color: #f4f4f6; font-weight: 700; letter-spacing: .08em; }
+.footer-brand span { color: var(--ultron-red); }
+.footer-inner > p { color: #7c8088; margin: 12px 0 35px; }
+.footer-bottom { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; border-top: 1px solid var(--ultron-border); padding-top: 20px; font-size: .62rem; }
+.footer-bottom a { color: #a5a7ae; }
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .ultron-nav { gap: 15px; }
+  .ultron-nav a { font-size: .65rem; }
+  .ultron-hero-inner { grid-template-columns: 1fr .75fr; }
+}
+@media (max-width: 900px) {
+  .ultron-header { height: 72px; }
+  .ultron-menu-toggle {
+    display: grid; place-items: center; width: 42px; height: 42px;
+    color: #f4f4f6; background: transparent; border: 1px solid var(--ultron-border);
+    font-size: 1.35rem;
+  }
+  .ultron-nav {
+    display: none; position: absolute; top: 72px; left: 0; right: 0;
+    background: rgba(8,9,11,.98); border-bottom: 1px solid var(--ultron-border);
+    padding: 22px; flex-direction: column; align-items: stretch;
+  }
+  .ultron-nav.is-open { display: flex; }
+  .ultron-nav a { padding: 10px 0; font-size: .8rem; }
+  .ultron-nav .nav-contact { text-align: center; margin-top: 10px; }
+  .ultron-hero-inner { grid-template-columns: 1fr; }
+  .ultron-hero-copy { max-width: 720px; }
+  .ultron-hero-visual { max-width: 390px; margin: 30px auto 0; }
+  .ultron-hero { padding-top: 120px; }
+  .hero-bottom-marker { display: none; }
+}
+@media (max-width: 575px) {
+  section, .section { padding: 75px 0; }
+  .ultron-hero { padding: 110px 0 70px; }
+  .system-kicker { font-size: .58rem; margin-bottom: 30px; }
+  .ultron-hero h1 { font-size: clamp(2.8rem, 13vw, 4.4rem); }
+  .hero-intro { font-size: .95rem; }
+  .hero-actions { flex-direction: column; align-items: stretch; }
+  .ultron-btn { justify-content: space-between; }
+  .hero-meta { gap: 10px; flex-direction: column; margin-top: 30px; }
+  .ultron-hero-visual { max-width: 100%; }
+  .contact-console, .ultron-contact-form { padding: 22px; }
+  .footer-bottom { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+/* ULTRON SECTION REFINEMENTS */
+.section-code, .ultron-eyebrow {
+  display: block;
+  color: var(--ultron-red);
+  font: 500 .76rem "Share Tech Mono", monospace;
+  letter-spacing: .14em;
+  margin-bottom: 15px;
+}
+.ultron-about .about-photo-frame {
+  position: relative;
+  max-width: 470px;
+  margin: 0 auto;
+  padding: 12px;
+  background: #111317;
+  border: 1px solid var(--ultron-border);
+}
+.ultron-about .about-photo-frame::before {
+  content: "";
+  position: absolute;
+  inset: -6px 18px 18px -6px;
+  border: 1px solid rgba(229,27,43,.45);
+  pointer-events: none;
+}
+.ultron-about .about-graduation-photo {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  max-height: 600px;
+  object-fit: cover;
+  object-position: center 28%;
+  filter: saturate(.88);
+  border: 0;
+}
+.ultron-about .about-photo-caption {
+  display: flex;
+  position: relative;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 4px 2px;
+  color: #a5a7ae;
+  font: .68rem "Share Tech Mono", monospace;
+  letter-spacing: .08em;
+}
+.ultron-about .content h2 {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  line-height: 1.2;
+  margin: 10px 0 20px;
+}
+.ultron-about .about-lead {
+  color: #e0e1e5;
+  font-size: 1.08rem;
+}
+.about-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 26px 0;
+}
+.about-facts > div {
+  min-width: 0;
+  padding: 15px;
+  background: #111317;
+  border: 1px solid var(--ultron-border);
+}
+.about-facts span {
+  display: block;
+  color: var(--ultron-red);
+  font: .68rem "Share Tech Mono", monospace;
+  letter-spacing: .1em;
+  margin-bottom: 8px;
+}
+.about-facts strong, .about-facts a {
+  color: #e5e6e9;
+  font-size: .9rem;
+  overflow-wrap: anywhere;
+}
+.about-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+.about-socials a {
+  color: #bfc1c8;
+  font-size: .9rem;
+}
+.about-socials a:hover { color: var(--ultron-red); }
+
+.resume-summary-panel {
+  padding: 30px;
+  margin-bottom: 42px;
+  background: #111317;
+  border: 1px solid var(--ultron-border);
+  border-left: 3px solid var(--ultron-red);
+}
+.resume-panel-label {
+  color: var(--ultron-red);
+  font: .72rem "Share Tech Mono", monospace;
+  letter-spacing: .13em;
+  margin-bottom: 12px;
+}
+.resume-summary-panel h3 { margin-bottom: 12px; }
+.resume-summary-panel p {
+  max-width: 850px;
+  color: #a5a7ae;
+  line-height: 1.8;
+}
+.resume-summary-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: 18px;
+  color: #c5c6cc;
+  font-size: .85rem;
+}
+.resume-summary-meta i { color: var(--ultron-red); margin-right: 7px; }
+.resume-column-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 25px;
+}
+.resume-column-heading > span {
+  color: var(--ultron-red);
+  font: 1rem "Share Tech Mono", monospace;
+}
+.resume-column-heading h3 {
+  margin: 0;
+  font-size: 1.55rem;
+}
+.ultron-resume-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 17px;
+  color: #fff;
+  background: var(--ultron-red);
+  border: 1px solid var(--ultron-red);
+  font: .8rem "Share Tech Mono", monospace;
+  text-decoration: none;
+  transition: .25s ease;
+}
+.ultron-resume-download:hover {
+  color: #fff;
+  background: #b91220;
+  border-color: #b91220;
+}
+
+.ultron-portfolio-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+.ultron-portfolio-filters button {
+  padding: 9px 14px;
+  color: #a5a7ae;
+  background: #111317;
+  border: 1px solid var(--ultron-border);
+  font: .75rem "Share Tech Mono", monospace;
+  transition: .2s ease;
+}
+.ultron-portfolio-filters button:hover,
+.ultron-portfolio-filters button.active {
+  color: #fff;
+  background: rgba(229,27,43,.14);
+  border-color: var(--ultron-red);
+}
+.ultron-project-card {
+  height: 100%;
+  overflow: hidden;
+  background: #111317;
+  border: 1px solid var(--ultron-border);
+  transition: transform .25s ease, border-color .25s ease;
+}
+.ultron-project-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(229,27,43,.6);
+}
+.ultron-project-cover {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: #08090b;
+}
+.ultron-project-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .4s ease;
+}
+.ultron-project-card:hover .ultron-project-cover img {
+  transform: scale(1.035);
+}
+.ultron-project-view {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 8px 11px;
+  color: #fff;
+  background: rgba(8,9,11,.88);
+  border: 1px solid rgba(229,27,43,.5);
+  font: .7rem "Share Tech Mono", monospace;
+}
+.ultron-project-body { padding: 20px; }
+.ultron-project-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--ultron-red);
+  font: .66rem "Share Tech Mono", monospace;
+  letter-spacing: .07em;
+}
+.ultron-project-body h3 {
+  margin: 13px 0 9px;
+  font-size: 1.35rem;
+}
+.ultron-project-body p {
+  min-height: 78px;
+  color: #a5a7ae;
+  font-size: .9rem;
+  line-height: 1.7;
+}
+.ultron-project-tags, .ultron-service-capabilities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.ultron-project-tags span, .ultron-service-capabilities span {
+  padding: 6px 9px;
+  color: #bfc1c8;
+  background: #191a1f;
+  border: 1px solid var(--ultron-border);
+  font: .66rem "Share Tech Mono", monospace;
+}
+
+.ultron-service-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 270px;
+  padding: 25px;
+  background: #111317;
+  border: 1px solid var(--ultron-border);
+  transition: transform .25s ease, border-color .25s ease;
+}
+.ultron-service-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(229,27,43,.6);
+}
+.ultron-service-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+.ultron-service-top span {
+  color: var(--ultron-red);
+  font: .7rem "Share Tech Mono", monospace;
+}
+.ultron-service-top i {
+  color: var(--ultron-red);
+  font-size: 1.7rem;
+}
+.ultron-service-card h3 {
+  margin-bottom: 12px;
+  font-size: 1.25rem;
+}
+.ultron-service-card p {
+  flex-grow: 1;
+  color: #a5a7ae;
+  font-size: .9rem;
+  line-height: 1.75;
+  margin-bottom: 22px;
+}
+
+@media (max-width: 767px) {
+  .about-facts { grid-template-columns: 1fr; }
+  .ultron-about .about-photo-frame { max-width: 390px; }
+  .resume-summary-panel { padding: 22px; }
+  .ultron-project-body p { min-height: 0; }
+  .ultron-portfolio-filters { gap: 7px; }
+  .ultron-portfolio-filters button { font-size: .68rem; }
+  .ultron-service-card { min-height: 0; }
+}
+
+/* ULTRON COMPACT TECH STACK */
+/* ULTRON COMPACT TECH STACK */
+.ultron-tech-section {
+  padding-top: 48px !important;
+  padding-bottom: 48px !important;
+  background: #090a0d !important;
+}
+
+.ultron-tech-section .section-title {
+  padding-bottom: 22px;
+}
+
+.ultron-tech-section .section-title p {
+  color: #92949d;
+  font-size: 14px;
+}
+
+.ultron-tech-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.ultron-tech-group {
+  min-width: 0;
+  padding: 17px 18px;
+  background: #101115;
+  border: 1px solid rgba(255,255,255,.09);
+  border-left: 2px solid rgba(229,27,43,.65);
+}
+
+.ultron-tech-group h3 {
+  margin: 0 0 13px;
+  color: #e51b2b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.ultron-tech-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ultron-tech-item {
+  min-width: 0;
+  min-height: 62px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px;
+  background: #17191e;
+  border: 1px solid rgba(255,255,255,.055);
+  transition: border-color .2s, background .2s, transform .2s;
+}
+
+.ultron-tech-item:hover {
+  background: #1c171b;
+  border-color: rgba(229,27,43,.65);
+  transform: translateY(-2px);
+}
+
+.ultron-tech-item img {
+  width: 27px;
+  height: 27px;
+  flex: 0 0 27px;
+  object-fit: contain;
+}
+
+.ultron-tech-item span {
+  overflow-wrap: anywhere;
+  color: #d9dbe0;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+@media (max-width: 991px) {
+  .ultron-tech-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575px) {
+  .ultron-tech-section {
+    padding-top: 35px !important;
+    padding-bottom: 35px !important;
+  }
+
+  .ultron-tech-groups {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .ultron-tech-group {
+    padding: 14px;
+  }
+
+  .ultron-tech-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ULTRON NAVIGATION REFINEMENT */
+.ultron-header {
+  gap: 24px;
+}
+
+.ultron-brand {
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.ultron-nav {
+  gap: clamp(12px, 1.65vw, 25px);
+}
+
+.ultron-nav a {
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color .2s ease, border-color .2s ease, background .2s ease;
+}
+
+.ultron-nav a:focus-visible,
+.ultron-menu-toggle:focus-visible,
+.ultron-brand:focus-visible {
+  outline: 2px solid var(--ultron-red);
+  outline-offset: 5px;
+}
+
+.ultron-nav .nav-contact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-left: 3px;
+  padding: 11px 15px;
+  color: #fff;
+  border: 1px solid var(--ultron-red);
+  transition: background .2s ease, border-color .2s ease;
+}
+
+.ultron-nav .nav-contact.active::before {
+  content: none;
+}
+
+.ultron-nav .nav-contact:hover,
+.ultron-nav .nav-contact:focus-visible {
+  color: #fff;
+  background: var(--ultron-red);
+}
+
+.ultron-menu-toggle {
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+.ultron-nav a {
+  scroll-margin-top: 100px;
+}
+
+#hero,
+#about,
+#projects,
+#tech-stack,
+#skills,
+#resume,
+#portfolio,
+#services,
+#contact {
+  scroll-margin-top: 100px;
+}
+
+@media (max-width: 1250px) {
+  .ultron-header {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .ultron-nav {
+    gap: 12px;
+  }
+
+  .ultron-nav a {
+    font-size: .64rem;
+  }
+
+  .brand-name {
+    font-size: .72rem;
+  }
+}
+
+@media (max-width: 1100px) {
+  .ultron-header {
+    height: 72px;
+  }
+
+  .ultron-menu-toggle {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    color: #f4f4f6;
+    background: transparent;
+    border: 1px solid var(--ultron-border);
+    font-size: 1.35rem;
+  }
+
+  .ultron-nav {
+    display: none;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    max-height: calc(100vh - 72px);
+    overflow-y: auto;
+    padding: 18px 24px 24px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background: rgba(8, 9, 11, .98);
+    border-bottom: 1px solid var(--ultron-border);
+    backdrop-filter: blur(18px);
+  }
+
+  .ultron-nav.is-open {
+    display: flex;
+  }
+
+  .ultron-nav a {
+    padding: 13px 4px;
+    font-size: .78rem;
+    border-bottom: 1px solid rgba(255, 255, 255, .06);
+  }
+
+  .ultron-nav .nav-contact {
+    justify-content: center;
+    margin: 14px 0 0;
+    padding: 13px;
+    border: 1px solid var(--ultron-red);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ultron-nav a,
+  .ultron-nav .nav-contact {
+    transition: none;
+  }
+}
+
+/* ULTRON PORTFOLIO CV DOWNLOAD */
+.ultron-portfolio-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: -18px;
+    margin-bottom: 38px;
+}
+
+.ultron-cv-download {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 13px 22px;
+    color: #f4f4f6;
+    background: rgba(190, 20, 38, 0.10);
+    border: 1px solid var(--ultron-red);
+    font-family: "Share Tech Mono", monospace;
+    font-size: 0.75rem;
+    letter-spacing: 1.2px;
+    text-decoration: none;
+    transition: background 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.ultron-cv-download i {
+    color: var(--ultron-red);
+    font-size: 1rem;
+}
+
+.ultron-cv-download:hover {
+    color: #fff;
+    background: rgba(190, 20, 38, 0.22);
+    box-shadow: 0 0 22px rgba(190, 20, 38, 0.18);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 576px) {
+    .ultron-portfolio-actions {
+        margin-top: -8px;
+        margin-bottom: 28px;
+    }
+
+    .ultron-cv-download {
+        width: 100%;
+        max-width: 280px;
+    }
+}
